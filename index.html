@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Para ti, Marelyn - Edward-Night 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Montserrat',sans-serif;
+      color:#d4bfff;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:url('https://i.postimg.cc/d3PHC2pw/552bc936d1dfe3b5bc39784feb1a07bd.jpg') center/cover fixed;
+    }
+    body::before {
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(10,0,21,0.6); /* CAMBIO: Fondo morado oscuro */
+      backdrop-filter:blur(3px);
+      z-index:-2;
+    }
+    h1 {
+      font-family:'Pacifico',cursive;
+      font-size:2.2rem;
+      margin-bottom:1rem;
+      text-shadow:0 0 30px rgba(179,136,255,0.6); /* CAMBIO: Sombra morada */
+      color:#d4bfff; /* CAMBIO: Texto morado claro */
+      letter-spacing:0.5px;
+    }
+    .main-content {
+      background:rgba(124,77,255,0.15); /* CAMBIO: Fondo morado translúcido */
+      backdrop-filter:blur(8px);
+      padding:1.3rem;
+      border-radius:16px;
+      margin-top:1.3rem;
+      border:1.5px solid rgba(179,136,255,0.25); /* CAMBIO: Borde morado */
+      box-shadow:0 0 30px rgba(179,136,255,0.3); /* CAMBIO: Sombra morada */
+      max-width:90%;
+    }
+    .love-image {
+      max-width:160px; height:auto;
+      margin-bottom:1rem;
+      filter:drop-shadow(0 4px 20px rgba(179,136,255,0.3)); /* CAMBIO: Sombra morada */
+    }
+    .mensaje {
+      background:rgba(74,20,140,0.25); /* CAMBIO: Fondo morado oscuro */
+      padding:1rem;
+      margin-top:1rem;
+      border-radius:12px;
+      color:#d4bfff; /* CAMBIO: Texto morado claro */
+      font-size:1.15rem;
+      font-family:'Pacifico',cursive;
+      text-shadow:0 0 20px rgba(179,136,255,0.4); /* CAMBIO: Sombra morada */
+      line-height:1.5;
+      word-wrap:break-word;
+      overflow-wrap:break-word;
+      max-width:100%;
+    }
+    .typed-container {
+      position:relative;
+      display:inline-block;
+      text-align:left;
+      min-height:2.4rem;
+    }
+    .credits {
+      position:absolute;
+      bottom:80px;
+      left:0;
+      width:100%;
+      text-align:center;
+      font-family:'Pacifico',cursive;
+      font-size:1.22rem;
+      color:#d4bfff; /* CAMBIO: Texto morado claro */
+      text-shadow:0 0 30px rgba(179,136,255,0.6),0 0 60px rgba(179,136,255,0.3); /* CAMBIO: Sombra morada */
+      z-index:20;
+    }
+    .heart {
+      position:absolute;
+      font-size:20px;
+      pointer-events:none;
+      animation:floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform:translateY(0) scale(1); opacity:1; }
+      100% { transform:translateY(-200px) scale(1.6); opacity:0; }
+    }
+
+    /* Botón musical */
+    .player {
+      position:fixed;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      width:90%;
+      max-width:320px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 15px;
+      border:2px solid #b388ff; /* CAMBIO: Borde morado */
+      border-radius:999px;
+      background:rgba(74,20,140,0.15); /* CAMBIO: Fondo morado oscuro */
+      box-shadow:0 0 30px rgba(179,136,255,0.3),0 0 50px rgba(179,136,255,0.1); /* CAMBIO: Sombra morada */
+      z-index:1000;
+      color:#d4bfff;
+      font-family:'Montserrat',sans-serif;
+    }
+    .player button {
+      background:none;
+      border:none;
+      color:#d4bfff; /* CAMBIO: Color morado claro */
+      font-size:24px;
+      cursor:pointer;
+      transition:transform .2s;
+      filter:drop-shadow(0 0 12px rgba(179,136,255,0.3)); /* CAMBIO: Sombra morada */
+    }
+    .player button:hover {
+      transform:scale(1.2);
+      filter:drop-shadow(0 0 20px rgba(179,136,255,0.5));
+    }
+    .progress {
+      flex-grow:1;
+      height:10px;
+      background:rgba(255,255,255,0.2);
+      border-radius:999px;
+      overflow:hidden;
+      position:relative;
+    }
+    .progress-bar {
+      height:100%;
+      width:0%;
+      background:linear-gradient(270deg, #7c4dff, #b388ff, #d4bfff, #b388ff, #7c4dff); /* CAMBIO: Gradiente morado */
+      background-size:400% 400%;
+      animation:flowing 6s ease infinite;
+      border-radius:999px;
+      box-shadow:0 0 20px rgba(179,136,255,0.4); /* CAMBIO: Sombra morada */
+    }
+    @keyframes flowing {
+      0% { background-position:0 50%; }
+      50% { background-position:100% 50%; }
+      100% { background-position:0 50%; }
+    }
+    .time {
+      min-width:74px;
+      text-align:right;
+      font-size:12px;
+      color:#d4bfff; /* CAMBIO: Texto morado claro */
+      text-shadow:0 0 12px rgba(179,136,255,0.3); /* CAMBIO: Sombra morada */
+    }
+
+    /* NUEVO: Créditos de Edward-Night */
+    .footer-credit {
+      position:fixed;
+      bottom:75px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:30;
+      color:#b388ff;
+      font-family:'Pacifico',cursive;
+      font-size:0.9rem;
+      text-shadow:0 0 20px rgba(179,136,255,0.4);
+      letter-spacing:2px;
+      background:rgba(10,0,21,0.6);
+      padding:5px 15px;
+      border-radius:20px;
+      backdrop-filter:blur(5px);
+      border:1px solid rgba(179,136,255,0.15);
+      opacity:0;
+      animation:fadeInCredit 2s ease-in 3s forwards;
+      pointer-events:none;
+    }
+
+    @keyframes fadeInCredit {
+      to { opacity:1; }
+    }
+
+    @media (max-width:600px) {
+      .footer-credit {
+        font-size:0.7rem;
+        padding:4px 12px;
+        bottom:70px;
+      }
+      h1 {
+        font-size:1.6rem;
+      }
+      .credits {
+        font-size:1rem;
+        bottom:70px;
+      }
+      .mensaje {
+        font-size:1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💜</h1> <!-- CAMBIO: Emoji morado -->
+  <div class="main-content">
+    <img src="https://i.postimg.cc/rmSGvvnQ/1760657847691-removebg-preview.png" class="love-image" alt="Amor">
+
+    <div class="mensaje">
+      <div class="typed-container" id="t"></div>
+    </div>
+  </div>
+
+  <div class="credits">💜 Para ti, mi niña 💕</div> <!-- CAMBIO: Emoji morado -->
+
+  <!-- CRÉDITOS DE EDWARD-NIGHT -->
+  <div class="footer-credit">✨ Hecho por Edward-Night ✨</div>
+
+  <!-- Botón musical -->
+  <div class="player">
+    <button id="play">💜</button> <!-- CAMBIO: Emoji morado -->
+    <div class="progress" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="time" id="time">0:00 / 0:00</div>
+  </div>
+
+  <!-- Audio MP3 -->
+  <audio id="audio" loop>
+    <source src="https://www.dropbox.com/scl/fi/qfv28rqu6b36jwusao4x4/Love.MP3?rlkey=ptjd053374f028aa4jfcfrfxn&st=1j0j51eo&raw=1" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    // Texto animado
+    const texto = "💜 Te amo Marelyn Nahomi Osuna Juárez, y pienso en el día que nos hicimos pareja: el domingo 10 de agosto. Te amo mi niña. 💜"; // CAMBIO: Emoji morado
+    const tContainer = document.getElementById('t');
+    let idx = 0;
+
+    function typeWriter() {
+      if(idx < texto.length) {
+        tContainer.innerHTML += texto.charAt(idx);
+        idx++;
+        setTimeout(typeWriter, 60);
+      }
+    }
+    typeWriter();
+
+    // Botón y progreso del audio
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("play");
+    const progress = document.getElementById("progress");
+    const progressBar = document.getElementById("progress-bar");
+    const timeDisplay = document.getElementById("time");
+    let isPlaying = false;
+
+    function formatTime(sec) {
+      if(!isFinite(sec)) return "0:00";
+      return Math.floor(sec / 60) + ":" + Math.floor(sec % 60).toString().padStart(2, "0");
+    }
+
+    playBtn.addEventListener("click", async () => {
+      if (isPlaying) {
+        audio.pause();
+        playBtn.textContent = "💜";
+      } else {
+        await audio.play();
+        playBtn.textContent = "⏸️";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      const percent = audio.currentTime / audio.duration * 100;
+      progressBar.style.width = (isFinite(percent) ? percent : 0) + "%";
+      timeDisplay.textContent = formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
+    });
+
+    progress.addEventListener("click", e => {
+      const rect = progress.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      if (isFinite(audio.duration)) audio.currentTime = x * audio.duration;
+    });
+
+    // Corazones flotando (morados)
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.color = ['#b388ff','#7c4dff','#d4bfff','#9c6fff'][Math.floor(Math.random()*4)]; /* CAMBIO: Colores morados */
+      heart.innerHTML = '💜'; /* CAMBIO: Emoji morado */
+      document.body.appendChild(heart);
+
+      const size = Math.random() * 20 + 10;
+      heart.style.fontSize = size + 'px';
+      const duration = Math.random() * 4 + 2;
+      heart.style.animationDuration = duration + 's';
+      heart.style.textShadow = `0 0 20px ${heart.style.color}`;
+
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
